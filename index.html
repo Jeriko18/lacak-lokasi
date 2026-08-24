@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifikasi Lokasi</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; padding: 50px; background-color: #f4f4f9; }
+        .card { background: white; padding: 30px; border-radius: 10px; display: inline-block; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        button { padding: 10px 20px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Pemeriksaan Lokasi Presisi</h2>
+        <p>Silakan klik tombol di bawah untuk mengonfirmasi posisi lokasi Anda secara langsung.</p>
+        <button onclick="getLocation()">Konfirmasi Lokasi Saya</button>
+        <p id="result"></p>
+    </div>
+
+    <script>
+        function getLocation() {
+            const resultText = document.getElementById("result");
+            if (navigator.geolocation) {
+                resultText.innerHTML = "Memproses koordinat GPS...";
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        resultText.innerHTML = `<br><b>Lokasi Berhasil Terdeteksi!</b><br><br>` +
+                            `<a href="https://maps.google.com/?q=${lat},${lng}" target="_blank" style="color: #007bff;">Buka di Google Maps</a>`;
+                    },
+                    (error) => {
+                        resultText.innerHTML = "<br><span style='color:red;'>Akses lokasi ditolak atau gagal didapatkan.</span>";
+                    }
+                );
+            } else {
+                resultText.innerHTML = "Browser ini tidak mendukung Geolocation.";
+            }
+        }
+    </script>
+</body>
+</html>
